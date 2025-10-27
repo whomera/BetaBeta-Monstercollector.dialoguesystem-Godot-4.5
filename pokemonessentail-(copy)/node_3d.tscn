@@ -1,0 +1,148 @@
+[gd_scene load_steps=8 format=3 uid="uid://cn43vfploptd6"]
+
+[ext_resource type="Script" uid="uid://uq3w5tm5my5j" path="res://nine_patch_rect.gd" id="1_a202f"]
+
+[sub_resource type="Animation" id="Animation_r3fl7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RichTextLabel:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(39, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jka67"]
+resource_name = "text_move_up1"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(39, 0), Vector2(39, -70)]
+}
+
+[sub_resource type="Animation" id="Animation_i5arm"]
+resource_name = "text_move_up2"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(39, -70), Vector2(39, -135)]
+}
+
+[sub_resource type="Animation" id="Animation_wc5p8"]
+resource_name = "text_move_up3"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(39, -135), Vector2(39, -195)]
+}
+
+[sub_resource type="Animation" id="Animation_a0tk4"]
+resource_name = "text_whrite"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RichTextLabel:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jsk3o"]
+_data = {
+&"RESET": SubResource("Animation_r3fl7"),
+&"text_move_up1": SubResource("Animation_jka67"),
+&"text_move_up2": SubResource("Animation_i5arm"),
+&"text_move_up3": SubResource("Animation_wc5p8"),
+&"text_whrite": SubResource("Animation_a0tk4")
+}
+
+[node name="Node3D" type="Node3D"]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer"]
+clip_contents = true
+offset_top = 510.0
+offset_right = 1152.0
+offset_bottom = 645.0
+script = ExtResource("1_a202f")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/NinePatchRect"]
+layout_mode = 0
+offset_right = 1151.0
+offset_bottom = 140.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/NinePatchRect"]
+layout_mode = 0
+offset_left = 39.0
+offset_right = 1055.0012
+offset_bottom = 456.0
+bbcode_enabled = true
+text = "[color=000][font_size=50]wasdiougyhjojihughkljoòihgkhljòhkhljhkuljòkhljgukhljòkhjgkhlhjkgjhlfjtyuh[/font_size]  [/color]"
+fit_content = true
+autowrap_mode = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/NinePatchRect"]
+libraries = {
+&"": SubResource("AnimationLibrary_jsk3o")
+}
+
+[node name="Button" type="Button" parent="CanvasLayer/NinePatchRect"]
+layout_mode = 0
+offset_left = 1075.0
+offset_top = 93.0
+offset_right = 1100.0
+offset_bottom = 119.0
+
+[node name="Timer" type="Timer" parent="CanvasLayer/NinePatchRect"]
+one_shot = true
+
+[node name="Timer2" type="Timer" parent="CanvasLayer/NinePatchRect"]
+one_shot = true
